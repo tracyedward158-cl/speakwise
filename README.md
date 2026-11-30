@@ -65,10 +65,13 @@ npm run dev
 4. 上传方式：本地 ZIP 打包
 
    ```bash
-   # 在项目根目录执行
-   zip -r scf-deploy.zip server.cjs node_modules/lamejs node_modules/express node_modules/accepts node_modules/array-flatten node_modules/body-parser node_modules/bytes node_modules/call-bind node_modules/content-disposition node_modules/content-type node_modules/cookie node_modules/cookie-signature node_modules/debug node_modules/depd node_modules/destroy node_modules/ee-first node_modules/encodeurl node_modules/escape-html node_modules/etag node_modules/finalhandler node_modules/forwarded node_modules/fresh node_modules/function-bind node_modules/get-intrinsic node_modules/gopd node_modules/has-symbols node_modules/hasown node_modules/http-errors node_modules/iconv-lite node_modules/inherits node_modules/ipaddr.js node_modules/media-typer node_modules/merge-descriptors node_modules/methods node_modules/mime-db node_modules/mime-types node_modules/mime node_modules/ms node_modules/negotiator node_modules/object-inspect node_modules/on-finished node_modules/once node_modules/parseurl node_modules/path-to-regexp node_modules/proxy-addr node_modules/qs node_modules/range-parser node_modules/raw-body node_modules/safe-buffer node_modules/safer-buffer node_modules/send node_modules/serve-static node_modules/setprototypeof node_modules/side-channel node_modules/side-channel-list node_modules/side-channel-map node_modules/side-channel-weakmap node_modules/statuses node_modules/toidentifier node_modules/type-is node_modules/unpipe node_modules/utils-merge node_modules/vary node_modules/wrappy
+   # 在项目根目录执行，产物在 dist/scf-deploy.zip
+   bash scripts/deploy-scf.sh
    ```
 
+   > 产物统一放在 `dist/` 下，与前端构建产物同目录。注意 `vite build` 会清空 `dist/`，
+   > 所以每次运行脚本都会重新生成 zip，生成后及时上传。
+   >
    > **简便方法：** 也可以在 SCF 控制台选择「在线依赖安装」自动安装 `express`，这样只需上传 `server.cjs` 即可。lamejs 已在项目中直接安装。
 
 5. 函数配置：
